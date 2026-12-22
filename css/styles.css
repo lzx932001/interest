@@ -329,6 +329,56 @@ a {
   font-size: 0.86em;
 }
 
+.library-body {
+  min-width: 0;
+}
+
+.year-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.year-section {
+  min-width: 0;
+}
+
+.year-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.year-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  color: var(--gold-soft);
+  letter-spacing: 0.04em;
+}
+
+.year-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.year-divider {
+  height: 1px;
+  margin: 10px 0 20px;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 191, 99, 0.55),
+    rgba(122, 62, 168, 0.28) 42%,
+    rgba(232, 191, 99, 0.08)
+  );
+  box-shadow: 0 0 12px rgba(232, 191, 99, 0.12);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
@@ -611,6 +661,14 @@ a {
     background: #0c0614;
   }
 
+  .year-groups {
+    gap: 28px;
+  }
+
+  .year-divider {
+    margin: 8px 0 16px;
+  }
+
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px 14px;
@@ -621,6 +679,10 @@ a {
   .library-head {
     align-items: start;
     flex-direction: column;
+  }
+
+  .year-heading {
+    flex-wrap: wrap;
   }
 
   .card-meta {
