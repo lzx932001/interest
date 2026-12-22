@@ -449,9 +449,13 @@ a {
 
 .grid {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 28px 22px;
+}
+
+#mediaGrid.grid {
   grid-template-columns: repeat(auto-fill, minmax(158px, 188px));
   justify-content: start;
-  gap: 28px 22px;
 }
 
 .card {
@@ -758,8 +762,10 @@ a {
     margin: 8px 0 16px;
   }
 
-  .grid {
+  .grid,
+  #mediaGrid.grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
     gap: 22px 14px;
   }
 }
