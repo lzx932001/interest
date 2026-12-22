@@ -453,24 +453,12 @@ a {
   gap: 28px 22px;
 }
 
-#mediaGrid.grid {
-  grid-template-columns: repeat(auto-fill, minmax(158px, 188px));
-  justify-content: start;
-}
-
 .card {
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
   outline: none;
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
 }
 
 .poster {
@@ -612,7 +600,7 @@ a {
 }
 
 .peak-rank {
-  margin: 0;
+  margin: 6px 0 0;
   color: var(--gold-soft);
   font-size: 0.78rem;
   letter-spacing: 0.03em;
@@ -762,10 +750,8 @@ a {
     margin: 8px 0 16px;
   }
 
-  .grid,
-  #mediaGrid.grid {
+  .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-content: stretch;
     gap: 22px 14px;
   }
 }
