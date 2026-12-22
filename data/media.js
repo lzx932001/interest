@@ -11,6 +11,7 @@
  *   poster    {string}  Optional image URL. Leave "" to use the custom styled placeholder.
  *   year      {number}  Optional original release year shown on the placeholder poster
  *   peakRank  {string}  Games only. Optional peak rank shown under the poster, e.g. "Legend 2".
+ *   note      {string}  Games only. Optional extra line under the poster, e.g. "v1.0 player until now".
  *   watchedYear {number} Movies, Anime, and Series only. Year watched, e.g. 2026.
  *                        Used to group those sections into year sub-sections (newest first).
  *                        Omit for Plan to Watch / unscheduled items; they appear in a
@@ -18,8 +19,11 @@
  *   hue       {number}  Optional placeholder hue (0–360). Auto-picked from the title if omitted.
  *   sample    {boolean} Marks placeholder rows. Sample entries also show the banner on the page.
  *
+ * Games are grouped on the page by status:
+ *   Library (Recently Playing / Played), Completed, and Pending to Play.
+ *
  * Status suggestions:
- *   Games:  Playing | Completed | Plan to Play | On Hold | Dropped
+ *   Games:  Recently Playing | Played | Completed | Pending to Play | On Hold | Dropped
  *   Movies: Watching | Completed | Plan to Watch | On Hold | Dropped
  *   Anime:  Watching | Completed | Plan to Watch | On Hold | Dropped
  *   Series: Watching | Completed | Plan to Watch | On Hold | Dropped
@@ -29,12 +33,171 @@ window.MEDIA_DATA = {
   games: [
     {
       title: "Dota 2",
-      status: "Playing",
+      status: "Recently Playing",
       playtime: "5,200+ hrs",
       peakRank: "Legend 2",
       poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/570/library_600x900_2x.jpg",
       year: 2013,
       hue: 8,
+    },
+    {
+      title: "Valorant",
+      status: "Recently Playing",
+      peakRank: "Platinum 3",
+      poster: "assets/covers/valorant.jpg",
+      year: 2020,
+      hue: 350,
+    },
+    {
+      title: "Genshin Impact",
+      status: "Recently Playing",
+      note: "v1.0 player until now",
+      poster: "assets/covers/genshin-impact.jpg",
+      year: 2020,
+      hue: 198,
+    },
+    {
+      title: "Black Desert Online",
+      status: "Played",
+      playtime: "2,600+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/582660/library_600x900_2x.jpg",
+      year: 2015,
+      hue: 32,
+    },
+    {
+      title: "Eternal Return",
+      status: "Played",
+      playtime: "200+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/1049590/library_600x900_2x.jpg",
+      year: 2020,
+      hue: 312,
+    },
+    {
+      title: "Terraria",
+      status: "Played",
+      playtime: "180+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/library_600x900_2x.jpg",
+      year: 2011,
+      hue: 128,
+    },
+    {
+      title: "Endless Space 2",
+      status: "Played",
+      playtime: "120+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/392110/library_600x900_2x.jpg",
+      year: 2017,
+      hue: 214,
+    },
+    {
+      title: "Duelyst",
+      status: "Played",
+      playtime: "100+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/291410/library_600x900_2x.jpg",
+      year: 2016,
+      hue: 278,
+    },
+    {
+      title: "Toram Online",
+      status: "Played",
+      playtime: "90+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/1827180/library_600x900_2x.jpg",
+      year: 2015,
+      hue: 188,
+    },
+    {
+      title: "Stardew Valley",
+      status: "Played",
+      playtime: "80 hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/library_600x900_2x.jpg",
+      year: 2016,
+      hue: 96,
+    },
+    {
+      title: "Deadlock",
+      status: "Recently Playing",
+      playtime: "70+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/1422450/library_600x900_2x.jpg",
+      year: 2024,
+      hue: 28,
+    },
+    {
+      title: "Barotrauma",
+      status: "Recently Playing",
+      playtime: "60+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/602960/library_600x900_2x.jpg",
+      year: 2019,
+      hue: 168,
+    },
+    {
+      title: "Path of Exile 2",
+      status: "Recently Playing",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/2694490/library_600x900_2x.jpg",
+      year: 2024,
+      hue: 8,
+    },
+    {
+      title: "Ori and the Blind Forest: Definitive Edition",
+      status: "Completed",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/387290/library_600x900_2x.jpg",
+      year: 2016,
+      hue: 268,
+    },
+    {
+      title: "Ori and the Will of the Wisps",
+      status: "Completed",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/1057090/library_600x900_2x.jpg",
+      year: 2020,
+      hue: 252,
+    },
+    {
+      title: "Portal",
+      status: "Completed",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/400/library_600x900_2x.jpg",
+      year: 2007,
+      hue: 204,
+    },
+    {
+      title: "Portal 2",
+      status: "Completed",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/620/library_600x900_2x.jpg",
+      year: 2011,
+      hue: 198,
+    },
+    {
+      title: "INSIDE",
+      status: "Completed",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/304430/library_600x900_2x.jpg",
+      year: 2016,
+      hue: 0,
+    },
+    {
+      title: "Little Nightmares",
+      status: "Completed",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/424840/library_600x900_2x.jpg",
+      year: 2017,
+      hue: 42,
+    },
+    {
+      title: "LIMBO",
+      status: "Completed",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/48000/library_600x900_2x.jpg",
+      year: 2010,
+      hue: 0,
+    },
+    {
+      title: "Divinity: Original Sin 2",
+      status: "Completed",
+      playtime: "90+ hrs",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/435150/library_600x900_2x.jpg",
+      year: 2017,
+      hue: 18,
+    },
+    {
+      title: "Elden Ring",
+      status: "Pending to Play",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900_2x.jpg",
+      year: 2022,
+      hue: 42,
     },
   ],
 

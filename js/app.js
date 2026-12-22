@@ -1,9 +1,14 @@
 (function () {
   const SECTIONS = [
-    { id: "games", label: "Games", eyebrow: "Now playing" },
+    { id: "games", label: "Games", eyebrow: "Now playing", groupGames: true },
     { id: "movies", label: "Movies", eyebrow: "Now showing", groupByWatchedYear: true },
     { id: "anime", label: "Anime", eyebrow: "Now airing", groupByWatchedYear: true },
     { id: "series", label: "Series", eyebrow: "Now streaming", groupByWatchedYear: true },
+  ];
+  const GAME_GROUPS = [
+    { id: "games-library", key: "library", label: "Library" },
+    { id: "games-completed", key: "completed", label: "Completed" },
+    { id: "games-pending", key: "pending", label: "Pending to Play" },
   ];
   const WATCHLIST_LABEL = "Unscheduled / Watchlist";
 
@@ -88,7 +93,7 @@
         escapeHtml(item.poster) +
         '" alt="' +
         escapeHtml(item.title) +
-        ' poster" loading="lazy" />'
+        ' poster" loading="eager" />'
       );
     }
     return placeholderMarkup(item, sectionLabel);
@@ -101,6 +106,38 @@
   function watchedYearOf(item) {
     const year = Number(item && item.watchedYear);
     return Number.isInteger(year) && year > 0 ? year : null;
+  }
+
+  function gameGroupKey(item) {
+    const status = String((item && item.status) || "").toLowerCase();
+    if (status === "completed") return "completed";
+    if (status === "pending to play") return "pending";
+    return "library";
+  }
+
+  function groupGames(items) {
+    const buckets = {
+      library: [],
+      completed: [],
+      pending: [],
+    };
+    items.forEach(function (item) {
+      buckets[gameGroupKey(item)].push(item);
+    });
+    return GAME_GROUPS.map(function (group) {
+      return {
+        id: group.id,
+        key: group.key,
+        label: group.label,
+        items: buckets[group.key],
+      };
+    }).filter(function (group) {
+      return group.items.length;
+    });
+  }
+
+  function sectionUsesGroups(section) {
+    return Boolean(section && (section.groupByWatchedYear || section.groupGames));
   }
 
   function groupByWatchedYear(items) {
@@ -208,11 +245,15 @@
   function cardMarkup(item, sectionLabel) {
     const title = escapeHtml(item.title || "Untitled");
     const status = escapeHtml(item.status || "Unlisted");
-    const playtime = escapeHtml(item.playtime || "—");
+    const playtime = item.playtime ? escapeHtml(item.playtime) : "";
+    const playtimeMarkup = playtime ? '<span class="playtime">' + playtime + "</span>" : "";
     const peakRank = item.peakRank ? escapeHtml(item.peakRank) : "";
-    const peakRankMarkup = peakRank
+    const note = item.note ? escapeHtml(item.note) : "";
+    const extraMarkup = peakRank
       ? '<p class="peak-rank">Peak Rank: ' + peakRank + "</p>"
-      : "";
+      : note
+        ? '<p class="peak-rank card-note">' + note + "</p>"
+        : "";
     return (
       '<article class="card" tabindex="0">' +
       '<div class="poster">' +
@@ -228,11 +269,9 @@
       '">' +
       status +
       "</span>" +
-      '<span class="playtime">' +
-      playtime +
-      "</span>" +
+      playtimeMarkup +
       "</div>" +
-      peakRankMarkup +
+      extraMarkup +
       "</div>" +
       "</article>"
     );
@@ -453,19 +492,27 @@
     sectionMeta.textContent = titleCountLabel(items.length);
     sampleBanner.hidden = !hasSample;
     document.title = section.label + " · Amazing Lim Interest";
-    grid.classList.toggle("grid", !section.groupByWatchedYear);
-    grid.classList.toggle("year-groups", Boolean(section.groupByWatchedYear));
+    const grouped = sectionUsesGroups(section);
+    grid.classList.toggle("grid", !grouped);
+    grid.classList.toggle("year-groups", grouped);
+    grid.classList.toggle("games-groups", Boolean(section.groupGames));
     activeSectionId = sectionId;
     highlightNav(sectionId, section.groupByWatchedYear ? activeYearKey : null);
 
     if (!items.length) {
-      grid.classList.remove("grid", "year-groups");
+      grid.classList.remove("grid", "year-groups", "games-groups");
       grid.innerHTML = '<p class="empty-state">No titles in this section yet.</p>';
       return;
     }
 
     if (section.groupByWatchedYear) {
       grid.innerHTML = groupByWatchedYear(items)
+        .map(function (group) {
+          return yearGroupMarkup(group, section.label);
+        })
+        .join("");
+    } else if (section.groupGames) {
+      grid.innerHTML = groupGames(items)
         .map(function (group) {
           return yearGroupMarkup(group, section.label);
         })
