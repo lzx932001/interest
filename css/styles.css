@@ -612,6 +612,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   min-height: 1.55rem;
 }
@@ -650,14 +651,16 @@ a {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-.status-completed {
+.status-completed,
+.status-watched {
   color: #e9fff4;
   background: rgba(46, 140, 104, 0.85);
 }
 
 .status-plan-to-play,
 .status-plan-to-watch,
-.status-pending-to-play {
+.status-pending-to-play,
+.status-pending-to-watch {
   color: var(--gold-soft);
   background: rgba(232, 191, 99, 0.08);
   border-color: rgba(232, 191, 99, 0.4);
