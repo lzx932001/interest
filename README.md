@@ -14,6 +14,10 @@ All titles live in [`data/media.js`](data/media.js). Each entry supports:
 - `poster` — optional image URL. Leave it empty to use the built-in placeholder poster.
 - `year` — optional original release year shown on the poster card.
 
+Games also support:
+
+- `peakRank` — optional peak rank shown under the poster, for example `Legend 2`. The card renders it as `Peak Rank: Legend 2` beside the status badge and playtime.
+
 Movies, Anime, and Series also support:
 
 - `watchedYear` — the year you watched the title, as a number such as `2026`, `2025`, or `2024`. These three sections group posters into year sub-sections, newest year first, starting from `2026`. The poster card still shows the original release `year`. Omit `watchedYear` for Plan to Watch or other unscheduled titles; they appear in a **Unscheduled / Watchlist** group at the bottom.
@@ -22,7 +26,7 @@ The left sidebar and mobile drawer list those year sub-sections under Movies, An
 
 Games stay a flat Steam Big Picture poster grid and ignore `watchedYear`.
 
-The current rows are sample entries. Replace them with your real list, save, and refresh.
+Games currently lists real titles. Movies, Anime, and Series still use sample entries; replace those rows with your real list, save, and refresh. The sample-entries notice appears only on sections that still contain sample rows.
 
 ## Local preview
 
