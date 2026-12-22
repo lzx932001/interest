@@ -9,6 +9,7 @@ Live site: [https://lzx932001.github.io/interest/index.html](https://lzx932001.g
 All titles live in [`data/media.js`](data/media.js). Each entry supports:
 
 - `title`
+- `titleZh` — optional Chinese title shown as a subtle subtitle under the English title
 - `status` (for example `Playing`, `Completed`, `Watching`, `Plan to Play`)
 - `playtime` (for example `68 hrs`, `2h 5m`, `24 eps`, `2 seasons`)
 - `release` — Movies: theatrical release shown beside the status, for example `Mar 20, 2026` or `2009`.
@@ -30,7 +31,7 @@ The left sidebar and mobile drawer start with only the four main sections. Click
 
 On the Games page, titles are grouped into **Library**, **Completed**, and **Pending to Play** using the same heading style as the Movies/Anime/Series year sections. `Recently Playing` games use a glowing green/gold badge. Games ignore `watchedYear`.
 
-Games and Movies currently list real titles. Anime and Series still use sample entries; replace those rows with your real list, save, and refresh. The sample-entries notice appears only on sections that still contain sample rows. Steam games use official 2:3 library covers. Valorant and Genshin Impact use local 2:3 poster files in `assets/covers/`. Movies use local 2:3 theatrical posters in `assets/posters/`. The 2026 Movies group is sorted newest first by theatrical release date, with older titles placed by the month they were watched.
+Games, Movies, and Anime currently list real titles. Series still uses sample entries; replace those rows with your real list, save, and refresh. The sample-entries notice appears only on sections that still contain sample rows. Steam games use official 2:3 library covers. Valorant and Genshin Impact use local 2:3 poster files in `assets/covers/`. Movies and Anime use local 2:3 theatrical posters and key visuals in `assets/posters/`. Anime cards show the official English title, with the Chinese title as a muted subtitle. The 2026 Movies group is sorted newest first by theatrical release date, with older titles placed by the month they were watched. Movies watched in 2025 appear in their own year group.
 
 ## Local preview
 
