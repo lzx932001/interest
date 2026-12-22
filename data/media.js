@@ -9,7 +9,11 @@
  *   status    {string}  Badge text, e.g. Playing, Completed, Watching, Plan to Play
  *   playtime  {string}  Games: "420 hrs". Movies: "2h 16m". Anime/Series: "24 eps" or "3 seasons"
  *   poster    {string}  Optional image URL. Leave "" to use the custom styled placeholder.
- *   year      {number}  Optional year shown on the placeholder poster
+ *   year      {number}  Optional original release year shown on the placeholder poster
+ *   watchedYear {number} Movies, Anime, and Series only. Year watched, e.g. 2026.
+ *                        Used to group those sections into year sub-sections (newest first).
+ *                        Omit for Plan to Watch / unscheduled items; they appear in a
+ *                        Watchlist group at the bottom. Games ignore this field.
  *   hue       {number}  Optional placeholder hue (0–360). Auto-picked from the title if omitted.
  *   sample    {boolean} Marks placeholder rows. Sample entries also show the banner on the page.
  *
@@ -105,6 +109,7 @@ window.MEDIA_DATA = {
       playtime: "2h 5m",
       poster: "",
       year: 2001,
+      watchedYear: 2026,
       hue: 168,
       sample: true,
     },
@@ -114,6 +119,7 @@ window.MEDIA_DATA = {
       playtime: "1h 39m",
       poster: "",
       year: 2014,
+      watchedYear: 2026,
       hue: 338,
       sample: true,
     },
@@ -123,6 +129,7 @@ window.MEDIA_DATA = {
       playtime: "2h 0m",
       poster: "",
       year: 2015,
+      watchedYear: 2025,
       hue: 28,
       sample: true,
     },
@@ -132,6 +139,7 @@ window.MEDIA_DATA = {
       playtime: "2h 12m",
       poster: "",
       year: 2019,
+      watchedYear: 2025,
       hue: 88,
       sample: true,
     },
@@ -150,6 +158,7 @@ window.MEDIA_DATA = {
       playtime: "2h 19m",
       poster: "",
       year: 2022,
+      watchedYear: 2024,
       hue: 286,
       sample: true,
     },
@@ -163,6 +172,7 @@ window.MEDIA_DATA = {
       playtime: "64 eps",
       poster: "",
       year: 2009,
+      watchedYear: 2025,
       hue: 8,
       sample: true,
     },
@@ -172,6 +182,7 @@ window.MEDIA_DATA = {
       playtime: "26 eps",
       poster: "",
       year: 1998,
+      watchedYear: 2024,
       hue: 214,
       sample: true,
     },
@@ -181,6 +192,7 @@ window.MEDIA_DATA = {
       playtime: "18 / 37 eps",
       poster: "",
       year: 2016,
+      watchedYear: 2026,
       hue: 152,
       sample: true,
     },
@@ -190,6 +202,7 @@ window.MEDIA_DATA = {
       playtime: "12 / 28 eps",
       poster: "",
       year: 2023,
+      watchedYear: 2026,
       hue: 188,
       sample: true,
     },
@@ -208,6 +221,7 @@ window.MEDIA_DATA = {
       playtime: "24 eps",
       poster: "",
       year: 2011,
+      watchedYear: 2025,
       hue: 258,
       sample: true,
     },
@@ -221,6 +235,7 @@ window.MEDIA_DATA = {
       playtime: "5 seasons",
       poster: "",
       year: 2008,
+      watchedYear: 2024,
       hue: 96,
       sample: true,
     },
@@ -230,6 +245,7 @@ window.MEDIA_DATA = {
       playtime: "2 seasons",
       poster: "",
       year: 2021,
+      watchedYear: 2025,
       hue: 276,
       sample: true,
     },
@@ -239,6 +255,7 @@ window.MEDIA_DATA = {
       playtime: "2 / 3 seasons",
       poster: "",
       year: 2022,
+      watchedYear: 2026,
       hue: 22,
       sample: true,
     },
@@ -248,6 +265,7 @@ window.MEDIA_DATA = {
       playtime: "1 / 2 seasons",
       poster: "",
       year: 2022,
+      watchedYear: 2026,
       hue: 204,
       sample: true,
     },
@@ -266,6 +284,7 @@ window.MEDIA_DATA = {
       playtime: "1 season",
       poster: "",
       year: 2019,
+      watchedYear: 2024,
       hue: 54,
       sample: true,
     },

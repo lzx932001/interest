@@ -1,10 +1,11 @@
 (function () {
   const SECTIONS = [
     { id: "games", label: "Games", eyebrow: "Now playing" },
-    { id: "movies", label: "Movies", eyebrow: "Now showing" },
-    { id: "anime", label: "Anime", eyebrow: "Now airing" },
-    { id: "series", label: "Series", eyebrow: "Now streaming" },
+    { id: "movies", label: "Movies", eyebrow: "Now showing", groupByWatchedYear: true },
+    { id: "anime", label: "Anime", eyebrow: "Now airing", groupByWatchedYear: true },
+    { id: "series", label: "Series", eyebrow: "Now streaming", groupByWatchedYear: true },
   ];
+  const WATCHLIST_LABEL = "Unscheduled / Watchlist";
 
   const data = window.MEDIA_DATA || {};
   const grid = document.getElementById("mediaGrid");
@@ -87,6 +88,83 @@
     return placeholderMarkup(item, sectionLabel);
   }
 
+  function titleCountLabel(count) {
+    return count + (count === 1 ? " title" : " titles");
+  }
+
+  function watchedYearOf(item) {
+    const year = Number(item && item.watchedYear);
+    return Number.isInteger(year) && year > 0 ? year : null;
+  }
+
+  function groupByWatchedYear(items) {
+    const buckets = new Map();
+    const undated = [];
+
+    items.forEach(function (item) {
+      const year = watchedYearOf(item);
+      if (year == null) {
+        undated.push(item);
+        return;
+      }
+      if (!buckets.has(year)) buckets.set(year, []);
+      buckets.get(year).push(item);
+    });
+
+    const groups = Array.from(buckets.keys())
+      .sort(function (a, b) {
+        return b - a;
+      })
+      .map(function (year) {
+        return {
+          id: "year-" + year,
+          label: String(year),
+          items: buckets.get(year),
+        };
+      });
+
+    if (undated.length) {
+      groups.push({
+        id: "year-watchlist",
+        label: WATCHLIST_LABEL,
+        items: undated,
+      });
+    }
+
+    return groups;
+  }
+
+  function cardsMarkup(items, sectionLabel) {
+    return items
+      .map(function (item) {
+        return cardMarkup(item, sectionLabel);
+      })
+      .join("");
+  }
+
+  function yearGroupMarkup(group, sectionLabel) {
+    return (
+      '<section class="year-section" aria-labelledby="' +
+      escapeHtml(group.id) +
+      '">' +
+      '<header class="year-heading">' +
+      '<h3 class="year-title" id="' +
+      escapeHtml(group.id) +
+      '">' +
+      escapeHtml(group.label) +
+      "</h3>" +
+      '<p class="year-count">' +
+      titleCountLabel(group.items.length) +
+      "</p>" +
+      "</header>" +
+      '<div class="year-divider" aria-hidden="true"></div>' +
+      '<div class="grid">' +
+      cardsMarkup(group.items, sectionLabel) +
+      "</div>" +
+      "</section>"
+    );
+  }
+
   function cardMarkup(item, sectionLabel) {
     const title = escapeHtml(item.title || "Untitled");
     const status = escapeHtml(item.status || "Unlisted");
@@ -164,9 +242,11 @@
     sectionTitle.textContent = section.label;
     sectionEyebrow.textContent = section.eyebrow;
     mobileSection.textContent = section.label;
-    sectionMeta.textContent = items.length + (items.length === 1 ? " title" : " titles");
+    sectionMeta.textContent = titleCountLabel(items.length);
     sampleBanner.hidden = !hasSample;
     document.title = section.label + " · Amazing Lim Interest";
+    grid.classList.toggle("grid", !section.groupByWatchedYear);
+    grid.classList.toggle("year-groups", Boolean(section.groupByWatchedYear));
 
     navItems.forEach(function (button) {
       const active = button.dataset.section === sectionId;
@@ -176,15 +256,20 @@
     });
 
     if (!items.length) {
+      grid.classList.remove("grid", "year-groups");
       grid.innerHTML = '<p class="empty-state">No titles in this section yet.</p>';
       return;
     }
 
-    grid.innerHTML = items
-      .map(function (item) {
-        return cardMarkup(item, section.label);
-      })
-      .join("");
+    if (section.groupByWatchedYear) {
+      grid.innerHTML = groupByWatchedYear(items)
+        .map(function (group) {
+          return yearGroupMarkup(group, section.label);
+        })
+        .join("");
+    } else {
+      grid.innerHTML = cardsMarkup(items, section.label);
+    }
     bindPosterFallbacks(section.label);
   }
 
@@ -194,6 +279,7 @@
     }
     renderSection(sectionId);
     setDrawer(false);
+    window.scrollTo(0, 0);
   }
 
   navItems.forEach(function (button) {

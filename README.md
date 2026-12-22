@@ -12,6 +12,13 @@ All titles live in [`data/media.js`](data/media.js). Each entry supports:
 - `status` (for example `Playing`, `Completed`, `Watching`, `Plan to Play`)
 - `playtime` (for example `68 hrs`, `2h 5m`, `24 eps`, `2 seasons`)
 - `poster` — optional image URL. Leave it empty to use the built-in placeholder poster.
+- `year` — optional original release year shown on the poster card.
+
+Movies, Anime, and Series also support:
+
+- `watchedYear` — the year you watched the title, as a number such as `2026`, `2025`, or `2024`. These three sections group posters into year sub-sections, newest year first, starting from `2026`. The poster card still shows the original release `year`. Omit `watchedYear` for Plan to Watch or other unscheduled titles; they appear in a **Unscheduled / Watchlist** group at the bottom.
+
+Games stay a flat Steam Big Picture poster grid and ignore `watchedYear`.
 
 The current rows are sample entries. Replace them with your real list, save, and refresh.
 
