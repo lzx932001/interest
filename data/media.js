@@ -6,6 +6,7 @@
  *
  * Each entry supports:
  *   title     {string}  Display name under the poster
+ *   titleZh   {string}  Optional Chinese title shown as a subtle subtitle under the English title
  *   status    {string}  Badge text, e.g. Playing, Completed, Watching, Plan to Play
  *   playtime  {string}  Games: "420 hrs". Movies: "2h 16m". Anime/Series: "24 eps" or "3 seasons"
  *   release   {string}  Movies: theatrical release shown beside the status, e.g. "Mar 20, 2026".
@@ -30,7 +31,7 @@
  * Status suggestions:
  *   Games:  Recently Playing | Played | Completed | Pending to Play | On Hold | Dropped
  *   Movies: Watched | Pending to Watch | Watching | Completed | Plan to Watch | On Hold | Dropped
- *   Anime:  Watching | Completed | Plan to Watch | On Hold | Dropped
+ *   Anime:  Watched | Watching | Completed | Plan to Watch | On Hold | Dropped
  *   Series: Watching | Completed | Plan to Watch | On Hold | Dropped
  */
 
@@ -293,6 +294,16 @@ window.MEDIA_DATA = {
       hue: 28,
     },
     {
+      title: "F1",
+      status: "Watched",
+      release: "Jun 26, 2025",
+      poster: "assets/posters/f1.jpg",
+      year: 2025,
+      watchedYear: 2025,
+      sortDate: "2025-06-26",
+      hue: 48,
+    },
+    {
       title: "Artificial",
       status: "Pending to Watch",
       release: "Dec 25, 2026",
@@ -334,66 +345,46 @@ window.MEDIA_DATA = {
     },
   ],
 
-  // SAMPLE DATA — swap these for your own Anime list.
   anime: [
     {
-      title: "Fullmetal Alchemist: Brotherhood",
-      status: "Completed",
-      playtime: "64 eps",
-      poster: "",
-      year: 2009,
-      watchedYear: 2025,
-      hue: 8,
-      sample: true,
-    },
-    {
-      title: "Cowboy Bebop",
-      status: "Completed",
-      playtime: "26 eps",
-      poster: "",
-      year: 1998,
-      watchedYear: 2024,
-      hue: 214,
-      sample: true,
-    },
-    {
-      title: "Mob Psycho 100",
-      status: "Watching",
-      playtime: "18 / 37 eps",
-      poster: "",
-      year: 2016,
+      title: "Takopi's Original Sin",
+      titleZh: "章鱼哔的原罪",
+      status: "Watched",
+      playtime: "6 eps",
+      poster: "assets/posters/takopis-original-sin.jpg",
+      year: 2025,
       watchedYear: 2026,
-      hue: 152,
-      sample: true,
+      hue: 328,
     },
     {
-      title: "Frieren: Beyond Journey's End",
-      status: "Watching",
-      playtime: "12 / 28 eps",
-      poster: "",
-      year: 2023,
+      title: "Smoking Behind the Supermarket with You",
+      titleZh: "躲在超市后门吸烟的二人",
+      status: "Watched",
+      playtime: "12 eps",
+      poster: "assets/posters/smoking-behind-the-supermarket-with-you.jpg",
+      year: 2026,
       watchedYear: 2026,
-      hue: 188,
-      sample: true,
+      hue: 28,
     },
     {
-      title: "Vinland Saga",
-      status: "Plan to Watch",
-      playtime: "48 eps",
-      poster: "",
-      year: 2019,
-      hue: 32,
-      sample: true,
+      title: "You and I Are Polar Opposites",
+      titleZh: "正相反的你与我",
+      status: "Watched",
+      playtime: "25 eps",
+      poster: "assets/posters/you-and-i-are-polar-opposites.jpg",
+      year: 2026,
+      watchedYear: 2026,
+      hue: 338,
     },
     {
-      title: "Steins;Gate",
-      status: "Completed",
+      title: "Delicious in Dungeon",
+      titleZh: "迷宮飯",
+      status: "Watched",
       playtime: "24 eps",
-      poster: "",
-      year: 2011,
-      watchedYear: 2025,
-      hue: 258,
-      sample: true,
+      poster: "assets/posters/delicious-in-dungeon.jpg",
+      year: 2024,
+      watchedYear: 2026,
+      hue: 18,
     },
   ],
 

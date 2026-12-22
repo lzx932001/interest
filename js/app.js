@@ -275,6 +275,10 @@
 
   function cardMarkup(item, sectionLabel) {
     const title = escapeHtml(item.title || "Untitled");
+    const titleZh = item.titleZh ? escapeHtml(item.titleZh) : "";
+    const titleZhMarkup = titleZh
+      ? '<p class="card-subtitle" lang="zh">' + titleZh + "</p>"
+      : "";
     const status = escapeHtml(item.status || "Unlisted");
     const metaRight = item.release || item.playtime || "";
     const playtimeMarkup = metaRight
@@ -296,6 +300,7 @@
       '<h3 class="card-title">' +
       title +
       "</h3>" +
+      titleZhMarkup +
       '<div class="card-meta">' +
       '<span class="status-badge status-' +
       statusClass(item.status) +
