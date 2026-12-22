@@ -24,6 +24,7 @@
   let activeYearKey = null;
   let yearScrollLock = false;
   let lockedYearKey = null;
+  let expandedSectionId = null;
 
   function itemsFor(sectionId) {
     return Array.isArray(data[sectionId]) ? data[sectionId] : [];
@@ -256,6 +257,44 @@
     return parseRoute().sectionId;
   }
 
+  function sectionById(sectionId) {
+    return SECTIONS.find(function (entry) {
+      return entry.id === sectionId;
+    });
+  }
+
+  function sectionHasYears(sectionId) {
+    const section = sectionById(sectionId);
+    return Boolean(section && section.groupByWatchedYear);
+  }
+
+  function isMobileNav() {
+    return window.matchMedia("(max-width: 900px)").matches;
+  }
+
+  function syncYearDisclosure() {
+    navItems.forEach(function (button) {
+      const sectionId = button.dataset.section;
+      if (!sectionHasYears(sectionId)) return;
+      const open = expandedSectionId === sectionId;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    yearNavHosts.forEach(function (host) {
+      const sectionId = host.getAttribute("data-years");
+      const open = expandedSectionId === sectionId;
+      host.classList.toggle("is-open", open);
+      host.setAttribute("aria-hidden", open ? "false" : "true");
+      if (open) host.removeAttribute("inert");
+      else host.setAttribute("inert", "");
+    });
+  }
+
+  function setExpandedSection(sectionId) {
+    expandedSectionId = sectionHasYears(sectionId) ? sectionId : null;
+    syncYearDisclosure();
+  }
+
   function setDrawer(open) {
     document.body.classList.toggle("drawer-open", open);
     menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -280,26 +319,30 @@
         return;
       }
       const groups = groupByWatchedYear(itemsFor(sectionId));
-      host.innerHTML = groups
-        .map(function (group) {
-          const key = yearKeyOf(group);
-          return (
-            '<button class="nav-year" type="button" data-section="' +
-            escapeHtml(sectionId) +
-            '" data-year="' +
-            escapeHtml(key) +
-            '">' +
-            '<span class="nav-year-label">' +
-            escapeHtml(yearNavLabel(group)) +
-            "</span>" +
-            '<span class="nav-count">' +
-            group.items.length +
-            "</span>" +
-            "</button>"
-          );
-        })
-        .join("");
+      host.innerHTML =
+        '<div class="nav-years-inner">' +
+        groups
+          .map(function (group) {
+            const key = yearKeyOf(group);
+            return (
+              '<button class="nav-year" type="button" data-section="' +
+              escapeHtml(sectionId) +
+              '" data-year="' +
+              escapeHtml(key) +
+              '">' +
+              '<span class="nav-year-label">' +
+              escapeHtml(yearNavLabel(group)) +
+              "</span>" +
+              '<span class="nav-count">' +
+              group.items.length +
+              "</span>" +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div>";
     });
+    syncYearDisclosure();
   }
 
   function highlightNav(sectionId, yearKey) {
@@ -433,15 +476,16 @@
     bindPosterFallbacks(section.label);
   }
 
-  function goTo(sectionId, updateHash, yearKey) {
+  function goTo(sectionId, updateHash, yearKey, options) {
     const nextYear = yearKey || null;
     const hash = routeHash(sectionId, nextYear);
+    const closeDrawer = !options || options.closeDrawer !== false;
     if (updateHash && location.hash !== "#" + hash) {
       history.replaceState(null, "", "#" + hash);
     }
     activeYearKey = nextYear;
     renderSection(sectionId);
-    setDrawer(false);
+    if (closeDrawer) setDrawer(false);
     if (nextYear) {
       lockedYearKey = nextYear;
       window.requestAnimationFrame(function () {
@@ -456,7 +500,18 @@
 
   navItems.forEach(function (button) {
     button.addEventListener("click", function () {
-      goTo(button.dataset.section, true, null);
+      const sectionId = button.dataset.section;
+      const hasYears = sectionHasYears(sectionId);
+      const alreadyActive = activeSectionId === sectionId;
+      const alreadyExpanded = expandedSectionId === sectionId;
+
+      if (hasYears && alreadyActive) {
+        setExpandedSection(alreadyExpanded ? null : sectionId);
+        return;
+      }
+
+      goTo(sectionId, true, null, { closeDrawer: !hasYears || !isMobileNav() });
+      setExpandedSection(hasYears ? sectionId : null);
     });
   });
 
@@ -464,6 +519,7 @@
     const yearButton = event.target.closest(".nav-year");
     if (!yearButton) return;
     goTo(yearButton.dataset.section, true, yearButton.dataset.year);
+    setExpandedSection(yearButton.dataset.section);
   });
 
   menuToggle.addEventListener("click", function () {
@@ -485,6 +541,7 @@
   window.addEventListener("hashchange", function () {
     const route = parseRoute();
     goTo(route.sectionId, false, route.yearKey);
+    setExpandedSection(sectionHasYears(route.sectionId) ? route.sectionId : null);
   });
 
   window.addEventListener(
@@ -529,5 +586,10 @@
   renderYearNav();
   const initialRoute = parseRoute();
   goTo(initialRoute.sectionId, false, initialRoute.yearKey);
+  if (sectionHasYears(initialRoute.sectionId) && initialRoute.yearKey) {
+    setExpandedSection(initialRoute.sectionId);
+  } else {
+    setExpandedSection(null);
+  }
   loadMarquee();
 })();

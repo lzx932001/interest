@@ -58,25 +58,67 @@
             </button>
           </div>
           <div class="nav-group">
-            <button class="nav-item" type="button" data-section="movies">
+            <button
+              class="nav-item"
+              type="button"
+              data-section="movies"
+              aria-expanded="false"
+              aria-controls="nav-years-movies"
+            >
               <span class="nav-label">Movies</span>
               <span class="nav-count" data-count="movies">0</span>
+              <span class="nav-chevron" aria-hidden="true"></span>
             </button>
-            <div class="nav-years" data-years="movies" aria-label="Movies years"></div>
+            <div
+              class="nav-years"
+              id="nav-years-movies"
+              data-years="movies"
+              aria-label="Movies years"
+              aria-hidden="true"
+              inert
+            ></div>
           </div>
           <div class="nav-group">
-            <button class="nav-item" type="button" data-section="anime">
+            <button
+              class="nav-item"
+              type="button"
+              data-section="anime"
+              aria-expanded="false"
+              aria-controls="nav-years-anime"
+            >
               <span class="nav-label">Anime</span>
               <span class="nav-count" data-count="anime">0</span>
+              <span class="nav-chevron" aria-hidden="true"></span>
             </button>
-            <div class="nav-years" data-years="anime" aria-label="Anime years"></div>
+            <div
+              class="nav-years"
+              id="nav-years-anime"
+              data-years="anime"
+              aria-label="Anime years"
+              aria-hidden="true"
+              inert
+            ></div>
           </div>
           <div class="nav-group">
-            <button class="nav-item" type="button" data-section="series">
+            <button
+              class="nav-item"
+              type="button"
+              data-section="series"
+              aria-expanded="false"
+              aria-controls="nav-years-series"
+            >
               <span class="nav-label">Series</span>
               <span class="nav-count" data-count="series">0</span>
+              <span class="nav-chevron" aria-hidden="true"></span>
             </button>
-            <div class="nav-years" data-years="series" aria-label="Series years"></div>
+            <div
+              class="nav-years"
+              id="nav-years-series"
+              data-years="series"
+              aria-label="Series years"
+              aria-hidden="true"
+              inert
+            ></div>
           </div>
         </nav>
 
