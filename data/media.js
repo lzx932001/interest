@@ -199,6 +199,20 @@ window.MEDIA_DATA = {
       year: 2022,
       hue: 42,
     },
+    {
+      title: "Sekiro: Shadows Die Twice",
+      status: "Pending to Play",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900_2x.jpg",
+      year: 2019,
+      hue: 18,
+    },
+    {
+      title: "Phantom Blade Zero",
+      status: "Pending to Play",
+      poster: "assets/posters/phantom-blade-zero.jpg",
+      year: 2026,
+      hue: 8,
+    },
   ],
 
   // SAMPLE DATA — swap these for your own Movies list.
