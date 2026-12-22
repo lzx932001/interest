@@ -22,7 +22,7 @@ Movies, Anime, and Series also support:
 
 - `watchedYear` — the year you watched the title, as a number such as `2026`, `2025`, or `2024`. These three sections group posters into year sub-sections, newest year first, starting from `2026`. The poster card still shows the original release `year`. Omit `watchedYear` for Plan to Watch or other unscheduled titles; they appear in a **Unscheduled / Watchlist** group at the bottom.
 
-The left sidebar and mobile drawer list those year sub-sections under Movies, Anime, and Series, newest first, with a **Watchlist** link for undated titles. Adding a new `watchedYear` in `data/media.js` updates both the page headings and the sidebar automatically. Games stay a single top-level item with no year sub-links.
+The left sidebar and mobile drawer start with only the four main sections. Clicking Movies, Anime, or Series expands that section’s year sub-links underneath it, newest first, with a **Watchlist** link for undated titles. Clicking the same section again collapses the years, and switching to another main section collapses the previous years. Adding a new `watchedYear` in `data/media.js` updates both the page headings and the sidebar automatically. Games stay a single top-level item with no year sub-links.
 
 Games stay a flat Steam Big Picture poster grid and ignore `watchedYear`.
 
