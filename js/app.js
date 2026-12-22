@@ -140,7 +140,37 @@
     return Boolean(section && (section.groupByWatchedYear || section.groupGames));
   }
 
-  function groupByWatchedYear(items) {
+  function watchlistLabels(sectionId) {
+    if (sectionId === "movies") {
+      return { label: "Pending to Watch", navLabel: "Pending to Watch" };
+    }
+    return { label: WATCHLIST_LABEL, navLabel: "Watchlist" };
+  }
+
+  function sortDateOf(item) {
+    return item && item.sortDate ? String(item.sortDate) : "";
+  }
+
+  function sortYearItems(items, sectionId) {
+    if (sectionId !== "movies") return items;
+    return items
+      .map(function (item, index) {
+        return { item: item, index: index };
+      })
+      .sort(function (a, b) {
+        const aDate = sortDateOf(a.item);
+        const bDate = sortDateOf(b.item);
+        if (aDate && bDate && aDate !== bDate) return aDate < bDate ? -1 : 1;
+        if (aDate && !bDate) return -1;
+        if (!aDate && bDate) return 1;
+        return a.index - b.index;
+      })
+      .map(function (entry) {
+        return entry.item;
+      });
+  }
+
+  function groupByWatchedYear(items, sectionId) {
     const buckets = new Map();
     const undated = [];
 
@@ -164,16 +194,17 @@
           key: String(year),
           label: String(year),
           navLabel: String(year),
-          items: buckets.get(year),
+          items: sortYearItems(buckets.get(year), sectionId),
         };
       });
 
     if (undated.length) {
+      const labels = watchlistLabels(sectionId);
       groups.push({
         id: "year-watchlist",
         key: "watchlist",
-        label: WATCHLIST_LABEL,
-        navLabel: "Watchlist",
+        label: labels.label,
+        navLabel: labels.navLabel,
         items: undated,
       });
     }
@@ -245,8 +276,10 @@
   function cardMarkup(item, sectionLabel) {
     const title = escapeHtml(item.title || "Untitled");
     const status = escapeHtml(item.status || "Unlisted");
-    const playtime = item.playtime ? escapeHtml(item.playtime) : "";
-    const playtimeMarkup = playtime ? '<span class="playtime">' + playtime + "</span>" : "";
+    const metaRight = item.release || item.playtime || "";
+    const playtimeMarkup = metaRight
+      ? '<span class="playtime">' + escapeHtml(metaRight) + "</span>"
+      : "";
     const peakRank = item.peakRank ? escapeHtml(item.peakRank) : "";
     const note = item.note ? escapeHtml(item.note) : "";
     const extraMarkup = peakRank
@@ -357,7 +390,7 @@
         host.innerHTML = "";
         return;
       }
-      const groups = groupByWatchedYear(itemsFor(sectionId));
+      const groups = groupByWatchedYear(itemsFor(sectionId), sectionId);
       host.innerHTML =
         '<div class="nav-years-inner">' +
         groups
@@ -506,7 +539,7 @@
     }
 
     if (section.groupByWatchedYear) {
-      grid.innerHTML = groupByWatchedYear(items)
+      grid.innerHTML = groupByWatchedYear(items, sectionId)
         .map(function (group) {
           return yearGroupMarkup(group, section.label);
         })

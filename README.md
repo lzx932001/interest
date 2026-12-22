@@ -11,8 +11,10 @@ All titles live in [`data/media.js`](data/media.js). Each entry supports:
 - `title`
 - `status` (for example `Playing`, `Completed`, `Watching`, `Plan to Play`)
 - `playtime` (for example `68 hrs`, `2h 5m`, `24 eps`, `2 seasons`)
+- `release` — Movies: theatrical release shown beside the status, for example `Mar 20, 2026` or `2009`.
 - `poster` — optional image URL. Leave it empty to use the built-in placeholder poster.
 - `year` — optional original release year shown on the poster card.
+- `note` — optional extra line under the poster, for example `Watched Dec 2026`.
 
 Games also support:
 
@@ -21,13 +23,14 @@ Games also support:
 
 Movies, Anime, and Series also support:
 
-- `watchedYear` — the year you watched the title, as a number such as `2026`, `2025`, or `2024`. These three sections group posters into year sub-sections, newest year first, starting from `2026`. The poster card still shows the original release `year`. Omit `watchedYear` for Plan to Watch or other unscheduled titles; they appear in a **Unscheduled / Watchlist** group at the bottom.
+- `watchedYear` — the year you watched the title, as a number such as `2026`, `2025`, or `2024`. These three sections group posters into year sub-sections, newest year first, starting from `2026`. The poster card still shows the original release `year` or `release` date. Omit `watchedYear` for unscheduled titles; Movies lists those in a **Pending to Watch** group, while Anime and Series keep an **Unscheduled / Watchlist** group.
+- `sortDate` — Movies only. ISO date such as `2026-03-20` used to sort a watched-year group from earliest theatrical release to latest. For an older film watched later in the year, use the watch month so it lands in that place in the order.
 
-The left sidebar and mobile drawer start with only the four main sections. Clicking Movies, Anime, or Series expands that section’s year sub-links underneath it, newest first, with a **Watchlist** link for undated titles. Clicking the same section again collapses the years, and switching to another main section collapses the previous years. Adding a new `watchedYear` in `data/media.js` updates both the page headings and the sidebar automatically. Games stay a single top-level item with no year sub-links.
+The left sidebar and mobile drawer start with only the four main sections. Clicking Movies, Anime, or Series expands that section’s year sub-links underneath it, newest first, with a **Pending to Watch** link on Movies and a **Watchlist** link on Anime and Series for undated titles. Clicking the same section again collapses the years, and switching to another main section collapses the previous years. Adding a new `watchedYear` in `data/media.js` updates both the page headings and the sidebar automatically. Games stay a single top-level item with no year sub-links.
 
 On the Games page, titles are grouped into **Library**, **Completed**, and **Pending to Play** using the same heading style as the Movies/Anime/Series year sections. `Recently Playing` games use a glowing green/gold badge. Games ignore `watchedYear`.
 
-Games currently lists real titles. Movies, Anime, and Series still use sample entries; replace those rows with your real list, save, and refresh. The sample-entries notice appears only on sections that still contain sample rows. Steam games use official 2:3 library covers. Valorant and Genshin Impact use local 2:3 poster files in `assets/covers/`.
+Games and Movies currently list real titles. Anime and Series still use sample entries; replace those rows with your real list, save, and refresh. The sample-entries notice appears only on sections that still contain sample rows. Steam games use official 2:3 library covers. Valorant and Genshin Impact use local 2:3 poster files in `assets/covers/`. Movies use local 2:3 theatrical posters in `assets/posters/`. The 2026 Movies group is sorted by theatrical release date, with older titles placed by the month they were watched.
 
 ## Local preview
 

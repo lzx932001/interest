@@ -8,14 +8,18 @@
  *   title     {string}  Display name under the poster
  *   status    {string}  Badge text, e.g. Playing, Completed, Watching, Plan to Play
  *   playtime  {string}  Games: "420 hrs". Movies: "2h 16m". Anime/Series: "24 eps" or "3 seasons"
+ *   release   {string}  Movies: theatrical release shown beside the status, e.g. "Mar 20, 2026".
  *   poster    {string}  Optional image URL. Leave "" to use the custom styled placeholder.
  *   year      {number}  Optional original release year shown on the placeholder poster
  *   peakRank  {string}  Games only. Optional peak rank shown under the poster, e.g. "Legend 2".
- *   note      {string}  Games only. Optional extra line under the poster, e.g. "v1.0 player until now".
+ *   note      {string}  Optional extra line under the poster, e.g. "v1.0 player until now"
+ *                        or "Watched Dec 2026".
  *   watchedYear {number} Movies, Anime, and Series only. Year watched, e.g. 2026.
  *                        Used to group those sections into year sub-sections (newest first).
- *                        Omit for Plan to Watch / unscheduled items; they appear in a
- *                        Watchlist group at the bottom. Games ignore this field.
+ *                        Omit for unscheduled items; Movies shows those as Pending to Watch.
+ *                        Anime and Series keep a Watchlist group. Games ignore this field.
+ *   sortDate  {string}  Movies only. ISO date used to sort a watched-year group, e.g. "2026-03-20".
+ *                        For older films watched later, use the watch month so they land in order.
  *   hue       {number}  Optional placeholder hue (0–360). Auto-picked from the title if omitted.
  *   sample    {boolean} Marks placeholder rows. Sample entries also show the banner on the page.
  *
@@ -24,7 +28,7 @@
  *
  * Status suggestions:
  *   Games:  Recently Playing | Played | Completed | Pending to Play | On Hold | Dropped
- *   Movies: Watching | Completed | Plan to Watch | On Hold | Dropped
+ *   Movies: Watched | Pending to Watch | Watching | Completed | Plan to Watch | On Hold | Dropped
  *   Anime:  Watching | Completed | Plan to Watch | On Hold | Dropped
  *   Series: Watching | Completed | Plan to Watch | On Hold | Dropped
  */
@@ -215,66 +219,117 @@ window.MEDIA_DATA = {
     },
   ],
 
-  // SAMPLE DATA — swap these for your own Movies list.
   movies: [
     {
-      title: "Spirited Away",
-      status: "Completed",
-      playtime: "2h 5m",
-      poster: "",
-      year: 2001,
+      title: "Project Hail Mary",
+      status: "Watched",
+      release: "Mar 20, 2026",
+      poster: "assets/posters/project-hail-mary.jpg",
+      year: 2026,
       watchedYear: 2026,
-      hue: 168,
-      sample: true,
-    },
-    {
-      title: "The Grand Budapest Hotel",
-      status: "Completed",
-      playtime: "1h 39m",
-      poster: "",
-      year: 2014,
-      watchedYear: 2026,
-      hue: 338,
-      sample: true,
-    },
-    {
-      title: "Mad Max: Fury Road",
-      status: "Completed",
-      playtime: "2h 0m",
-      poster: "",
-      year: 2015,
-      watchedYear: 2025,
+      sortDate: "2026-03-20",
       hue: 28,
-      sample: true,
     },
     {
-      title: "Parasite",
-      status: "Completed",
-      playtime: "2h 12m",
-      poster: "",
-      year: 2019,
-      watchedYear: 2025,
-      hue: 88,
-      sample: true,
+      title: "Michael",
+      status: "Watched",
+      release: "Apr 24, 2026",
+      poster: "assets/posters/michael.jpg",
+      year: 2026,
+      watchedYear: 2026,
+      sortDate: "2026-04-24",
+      hue: 38,
     },
     {
-      title: "Dune: Part Two",
-      status: "Plan to Watch",
-      playtime: "2h 46m",
-      poster: "",
-      year: 2024,
+      title: "The Odyssey",
+      status: "Watched",
+      release: "Jul 17, 2026",
+      poster: "assets/posters/the-odyssey.jpg",
+      year: 2026,
+      watchedYear: 2026,
+      sortDate: "2026-07-17",
+      hue: 18,
+    },
+    {
+      title: "Spider-Man: Brand New Day",
+      status: "Watched",
+      release: "Jul 31, 2026",
+      poster: "assets/posters/spider-man-brand-new-day.jpg",
+      year: 2026,
+      watchedYear: 2026,
+      sortDate: "2026-07-31",
+      hue: 2,
+    },
+    {
+      title: "Dune: Part Three",
+      status: "Watched",
+      release: "Dec 18, 2026",
+      poster: "assets/posters/dune-part-three.jpg",
+      year: 2026,
+      watchedYear: 2026,
+      sortDate: "2026-12-18",
       hue: 36,
-      sample: true,
     },
     {
-      title: "Everything Everywhere All at Once",
-      status: "Completed",
-      playtime: "2h 19m",
-      poster: "",
-      year: 2022,
-      watchedYear: 2024,
-      hue: 286,
-      sample: true,
+      title: "Avengers: Doomsday",
+      status: "Watched",
+      release: "Dec 18, 2026",
+      poster: "assets/posters/avengers-doomsday.jpg",
+      year: 2026,
+      watchedYear: 2026,
+      sortDate: "2026-12-18",
+      hue: 128,
+    },
+    {
+      title: "(500) Days of Summer",
+      status: "Watched",
+      release: "2009",
+      note: "Watched Dec 2026",
+      poster: "assets/posters/500-days-of-summer.jpg",
+      year: 2009,
+      watchedYear: 2026,
+      sortDate: "2026-12-31",
+      hue: 198,
+    },
+    {
+      title: "Artificial",
+      status: "Pending to Watch",
+      release: "Dec 25, 2026",
+      poster: "assets/posters/artificial.jpg",
+      year: 2026,
+      hue: 210,
+    },
+    {
+      title: "Obsession",
+      status: "Pending to Watch",
+      release: "May 15, 2026",
+      poster: "assets/posters/obsession.jpg",
+      year: 2026,
+      hue: 24,
+    },
+    {
+      title: "Resident Evil",
+      status: "Pending to Watch",
+      release: "Sep 18, 2026",
+      poster: "assets/posters/resident-evil.jpg",
+      year: 2026,
+      hue: 0,
+    },
+    {
+      title: "Digger",
+      status: "Pending to Watch",
+      release: "Oct 2, 2026",
+      poster: "assets/posters/digger.jpg",
+      year: 2026,
+      hue: 22,
+    },
+    {
+      title: "You Can See Everything",
+      status: "Pending to Watch",
+      release: "Oct 16, 2026",
+      poster: "assets/posters/you-can-see-everything.jpg",
+      year: 2026,
+      hue: 198,
     },
   ],
 
