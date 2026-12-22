@@ -279,6 +279,7 @@
     }
     renderSection(sectionId);
     setDrawer(false);
+    window.scrollTo(0, 0);
   }
 
   navItems.forEach(function (button) {
