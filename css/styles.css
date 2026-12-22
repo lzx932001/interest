@@ -453,6 +453,10 @@ a {
   padding-bottom: 70vh;
 }
 
+.year-groups.games-groups {
+  padding-bottom: 24px;
+}
+
 .year-section {
   min-width: 0;
   scroll-margin-top: 132px;
@@ -585,8 +589,16 @@ a {
   text-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
 .card-title {
   margin: 0;
+  min-height: 2.6em;
   font-size: 0.98rem;
   line-height: 1.3;
   font-weight: 650;
@@ -601,11 +613,13 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 1.55rem;
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   padding: 3px 8px;
   border-radius: 999px;
   font-size: 0.72rem;
@@ -620,13 +634,30 @@ a {
   background: var(--gold);
 }
 
+.status-recently-playing {
+  color: #16310f;
+  background: linear-gradient(90deg, #8dffb4 0%, #e8bf63 100%);
+  border-color: rgba(255, 236, 170, 0.7);
+  box-shadow:
+    0 0 10px rgba(125, 255, 176, 0.55),
+    0 0 18px rgba(232, 191, 99, 0.38);
+  font-weight: 700;
+}
+
+.status-played {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
 .status-completed {
   color: #e9fff4;
   background: rgba(46, 140, 104, 0.85);
 }
 
 .status-plan-to-play,
-.status-plan-to-watch {
+.status-plan-to-watch,
+.status-pending-to-play {
   color: var(--gold-soft);
   background: rgba(232, 191, 99, 0.08);
   border-color: rgba(232, 191, 99, 0.4);
@@ -646,8 +677,10 @@ a {
   white-space: nowrap;
 }
 
-.peak-rank {
-  margin: 6px 0 0;
+.peak-rank,
+.card-note {
+  margin: 0;
+  min-height: 1.2em;
   color: var(--gold-soft);
   font-size: 0.78rem;
   letter-spacing: 0.03em;
@@ -815,6 +848,16 @@ a {
 
   .card-meta {
     flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .status-badge {
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .status-recently-playing {
+    font-size: 0.68rem;
   }
 }
 
