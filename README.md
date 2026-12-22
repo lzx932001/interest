@@ -1,2 +1,33 @@
-# interest
-Personal media log for Games, Movies, Anime, and Series with a dark purple circus theme.
+# Amazing Lim · Interest
+
+Personal media log for Games, Movies, Anime, and Series, styled as a dark purple circus stage with warm marquee lights.
+
+Live site: [https://lzx932001.github.io/interest/index.html](https://lzx932001.github.io/interest/index.html)
+
+## Edit the list
+
+All titles live in [`data/media.js`](data/media.js). Each entry supports:
+
+- `title`
+- `status` (for example `Playing`, `Completed`, `Watching`, `Plan to Play`)
+- `playtime` (for example `68 hrs`, `2h 5m`, `24 eps`, `2 seasons`)
+- `poster` — optional image URL. Leave it empty to use the built-in placeholder poster.
+
+The current rows are sample entries. Replace them with your real list, save, and refresh.
+
+## Local preview
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open [http://localhost:8000/index.html](http://localhost:8000/index.html).
+
+## GitHub Pages
+
+This is a static site at the repo root, so Pages can serve `main` directly with no build step.
+
+1. Open **Settings → Pages**
+2. Set **Source** to **Deploy from a branch**
+3. Choose `main` and `/ (root)`
+4. Save, then visit `/interest/index.html`
