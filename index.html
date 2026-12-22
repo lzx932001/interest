@@ -51,22 +51,33 @@
         </div>
 
         <nav class="section-nav" aria-label="Media sections">
-          <button class="nav-item is-active" type="button" data-section="games" aria-current="page">
-            <span class="nav-label">Games</span>
-            <span class="nav-count" data-count="games">0</span>
-          </button>
-          <button class="nav-item" type="button" data-section="movies">
-            <span class="nav-label">Movies</span>
-            <span class="nav-count" data-count="movies">0</span>
-          </button>
-          <button class="nav-item" type="button" data-section="anime">
-            <span class="nav-label">Anime</span>
-            <span class="nav-count" data-count="anime">0</span>
-          </button>
-          <button class="nav-item" type="button" data-section="series">
-            <span class="nav-label">Series</span>
-            <span class="nav-count" data-count="series">0</span>
-          </button>
+          <div class="nav-group">
+            <button class="nav-item is-active" type="button" data-section="games" aria-current="page">
+              <span class="nav-label">Games</span>
+              <span class="nav-count" data-count="games">0</span>
+            </button>
+          </div>
+          <div class="nav-group">
+            <button class="nav-item" type="button" data-section="movies">
+              <span class="nav-label">Movies</span>
+              <span class="nav-count" data-count="movies">0</span>
+            </button>
+            <div class="nav-years" data-years="movies" aria-label="Movies years"></div>
+          </div>
+          <div class="nav-group">
+            <button class="nav-item" type="button" data-section="anime">
+              <span class="nav-label">Anime</span>
+              <span class="nav-count" data-count="anime">0</span>
+            </button>
+            <div class="nav-years" data-years="anime" aria-label="Anime years"></div>
+          </div>
+          <div class="nav-group">
+            <button class="nav-item" type="button" data-section="series">
+              <span class="nav-label">Series</span>
+              <span class="nav-count" data-count="series">0</span>
+            </button>
+            <div class="nav-years" data-years="series" aria-label="Series years"></div>
+          </div>
         </nav>
 
         <a class="portfolio-link" href="https://lzx932001.github.io/personal/index.html">
