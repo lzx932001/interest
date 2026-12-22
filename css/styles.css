@@ -664,7 +664,8 @@ a {
 }
 
 .status-completed,
-.status-watched {
+.status-watched,
+.status-finished {
   color: #e9fff4;
   background: rgba(46, 140, 104, 0.85);
 }

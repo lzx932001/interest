@@ -141,7 +141,7 @@
   }
 
   function watchlistLabels(sectionId) {
-    if (sectionId === "movies") {
+    if (sectionId === "movies" || sectionId === "series") {
       return { label: "Pending to Watch", navLabel: "Pending to Watch" };
     }
     return { label: WATCHLIST_LABEL, navLabel: "Watchlist" };

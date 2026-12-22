@@ -17,8 +17,8 @@
  *                        or "Watched Dec 2026".
  *   watchedYear {number} Movies, Anime, and Series only. Year watched, e.g. 2026.
  *                        Used to group those sections into year sub-sections (newest first).
- *                        Omit for unscheduled items; Movies shows those as Pending to Watch.
- *                        Anime and Series keep a Watchlist group. Games ignore this field.
+ *                        Omit for unscheduled items; Movies and Series show those as Pending to Watch.
+ *                        Anime keeps a Watchlist group. Games ignore this field.
  *   sortDate  {string}  Movies only. ISO date used to sort a watched-year group newest first,
  *                        e.g. "2026-12-18". For older films watched later, use the watch month
  *                        so they land in that place in the order.
@@ -32,7 +32,7 @@
  *   Games:  Recently Playing | Played | Completed | Pending to Play | On Hold | Dropped
  *   Movies: Watched | Pending to Watch | Watching | Completed | Plan to Watch | On Hold | Dropped
  *   Anime:  Watched | Watching | Completed | Plan to Watch | On Hold | Dropped
- *   Series: Watching | Completed | Plan to Watch | On Hold | Dropped
+ *   Series: Finished | Pending to Watch | Watching | Completed | Plan to Watch | On Hold | Dropped
  */
 
 window.MEDIA_DATA = {
@@ -388,66 +388,45 @@ window.MEDIA_DATA = {
     },
   ],
 
-  // SAMPLE DATA — swap these for your own Series list.
   series: [
     {
-      title: "Breaking Bad",
-      status: "Completed",
-      playtime: "5 seasons",
-      poster: "",
-      year: 2008,
-      watchedYear: 2024,
+      title: "You",
+      status: "Finished",
+      note: "Netflix",
+      poster: "assets/posters/you.jpg",
+      year: 2018,
+      watchedYear: 2026,
+      hue: 0,
+    },
+    {
+      title: "The Last of Us",
+      status: "Finished",
+      note: "HBO",
+      poster: "assets/posters/the-last-of-us.jpg",
+      year: 2023,
+      watchedYear: 2026,
       hue: 96,
-      sample: true,
     },
     {
-      title: "Arcane",
-      status: "Completed",
-      playtime: "2 seasons",
-      poster: "",
-      year: 2021,
-      watchedYear: 2025,
-      hue: 276,
-      sample: true,
+      title: "Peaky Blinders",
+      status: "Pending to Watch",
+      poster: "assets/posters/peaky-blinders.jpg",
+      year: 2013,
+      hue: 210,
     },
     {
-      title: "The Bear",
-      status: "Watching",
-      playtime: "2 / 3 seasons",
-      poster: "",
-      year: 2022,
-      watchedYear: 2026,
-      hue: 22,
-      sample: true,
+      title: "Suits",
+      status: "Pending to Watch",
+      poster: "assets/posters/suits.jpg",
+      year: 2011,
+      hue: 0,
     },
     {
-      title: "Severance",
-      status: "Watching",
-      playtime: "1 / 2 seasons",
-      poster: "",
-      year: 2022,
-      watchedYear: 2026,
-      hue: 204,
-      sample: true,
-    },
-    {
-      title: "Dark",
-      status: "Plan to Watch",
-      playtime: "3 seasons",
-      poster: "",
-      year: 2017,
-      hue: 248,
-      sample: true,
-    },
-    {
-      title: "Chernobyl",
-      status: "Completed",
-      playtime: "1 season",
-      poster: "",
-      year: 2019,
-      watchedYear: 2024,
-      hue: 54,
-      sample: true,
+      title: "Stranger Things",
+      status: "Pending to Watch",
+      poster: "assets/posters/stranger-things.jpg",
+      year: 2016,
+      hue: 8,
     },
   ],
 };
