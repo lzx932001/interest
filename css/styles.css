@@ -403,6 +403,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 36px;
+  padding-bottom: 70vh;
 }
 
 .year-section {

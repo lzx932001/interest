@@ -23,6 +23,7 @@
   let activeSectionId = "games";
   let activeYearKey = null;
   let yearScrollLock = false;
+  let lockedYearKey = null;
 
   function itemsFor(sectionId) {
     return Array.isArray(data[sectionId]) ? data[sectionId] : [];
@@ -310,6 +311,15 @@
       if (active) button.setAttribute("aria-current", "true");
       else button.removeAttribute("aria-current");
     });
+
+    const activeYear = document.querySelector(".nav-year.is-active");
+    const nav = document.querySelector(".section-nav");
+    if (activeYear && nav) {
+      const navRect = nav.getBoundingClientRect();
+      const yearRect = activeYear.getBoundingClientRect();
+      if (yearRect.top < navRect.top) nav.scrollTop -= navRect.top - yearRect.top + 8;
+      else if (yearRect.bottom > navRect.bottom) nav.scrollTop += yearRect.bottom - navRect.bottom + 8;
+    }
   }
 
   function headingIdForYear(yearKey) {
@@ -326,18 +336,30 @@
     }
     const section = heading.closest(".year-section") || heading;
     yearScrollLock = true;
+    lockedYearKey = yearKey;
+    activeYearKey = yearKey;
+    highlightNav(activeSectionId, yearKey);
     section.scrollIntoView({
       behavior: prefersReducedMotion() ? "auto" : "smooth",
       block: "start",
     });
     window.setTimeout(function () {
       yearScrollLock = false;
-      syncYearFromScroll();
+      highlightNav(activeSectionId, lockedYearKey || yearKey);
     }, prefersReducedMotion() ? 0 : 450);
+  }
+
+  function unlockYearHighlight() {
+    lockedYearKey = null;
   }
 
   function syncYearFromScroll() {
     if (yearScrollLock) return;
+    if (lockedYearKey) {
+      activeYearKey = lockedYearKey;
+      highlightNav(activeSectionId, lockedYearKey);
+      return;
+    }
     const section = SECTIONS.find(function (entry) {
       return entry.id === activeSectionId;
     });
@@ -357,6 +379,9 @@
     headings.forEach(function (heading) {
       if (heading.getBoundingClientRect().top - offset <= 12) current = heading;
     });
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 12;
+    if (atBottom) current = headings[headings.length - 1];
 
     const yearKey = current.id === "year-watchlist" ? "watchlist" : current.id.replace(/^year-/, "");
     if (yearKey !== activeYearKey) {
@@ -413,10 +438,12 @@
     renderSection(sectionId);
     setDrawer(false);
     if (nextYear) {
+      lockedYearKey = nextYear;
       window.requestAnimationFrame(function () {
         scrollToYear(nextYear);
       });
     } else {
+      lockedYearKey = null;
       window.scrollTo(0, 0);
       window.requestAnimationFrame(syncYearFromScroll);
     }
@@ -462,6 +489,22 @@
     },
     { passive: true }
   );
+
+  window.addEventListener("wheel", unlockYearHighlight, { passive: true });
+  window.addEventListener("touchmove", unlockYearHighlight, { passive: true });
+  document.addEventListener("keydown", function (event) {
+    if (
+      event.key === "ArrowDown" ||
+      event.key === "ArrowUp" ||
+      event.key === "PageDown" ||
+      event.key === "PageUp" ||
+      event.key === "Home" ||
+      event.key === "End" ||
+      event.key === " "
+    ) {
+      unlockYearHighlight();
+    }
+  });
 
   function loadMarquee() {
     const host = document.getElementById("marquee");
