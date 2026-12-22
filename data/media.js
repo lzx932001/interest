@@ -199,6 +199,13 @@ window.MEDIA_DATA = {
       hue: 18,
     },
     {
+      title: "It Takes Two",
+      status: "Completed",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/1426210/library_600x900_2x.jpg",
+      year: 2021,
+      hue: 38,
+    },
+    {
       title: "Elden Ring",
       status: "Pending to Play",
       poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900_2x.jpg",
@@ -292,6 +299,16 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-03-20",
       hue: 28,
+    },
+    {
+      title: "The Fantastic Four: First Steps",
+      status: "Watched",
+      release: "Jul 24, 2025",
+      poster: "assets/posters/fantastic-four-first-steps.jpg",
+      year: 2025,
+      watchedYear: 2025,
+      sortDate: "2025-07-24",
+      hue: 204,
     },
     {
       title: "F1",
