@@ -188,8 +188,8 @@ a {
   padding: 132px 22px 28px 64px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  overflow-y: auto;
+  gap: 20px;
+  overflow: hidden;
   background:
     linear-gradient(180deg, rgba(28, 10, 42, 0.72), rgba(14, 6, 24, 0.82)),
     repeating-linear-gradient(
@@ -234,7 +234,12 @@ a {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1 1 auto;
   min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 191, 99, 0.45) transparent;
 }
 
 .nav-group {
@@ -333,6 +338,7 @@ a {
 
 .portfolio-link {
   margin-top: auto;
+  flex-shrink: 0;
   color: var(--muted);
   text-decoration: none;
   font-size: 0.92rem;
@@ -675,6 +681,7 @@ a {
     transform: translateX(-105%);
     transition: transform 200ms ease;
     background: linear-gradient(180deg, rgba(22, 8, 34, 0.98), rgba(12, 6, 20, 0.98));
+    overflow: hidden;
   }
 
   .drawer-close {

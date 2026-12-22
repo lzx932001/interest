@@ -382,6 +382,7 @@
     document.title = section.label + " · Amazing Lim Interest";
     grid.classList.toggle("grid", !section.groupByWatchedYear);
     grid.classList.toggle("year-groups", Boolean(section.groupByWatchedYear));
+    activeSectionId = sectionId;
     highlightNav(sectionId, section.groupByWatchedYear ? activeYearKey : null);
 
     if (!items.length) {
@@ -409,11 +410,7 @@
       history.replaceState(null, "", "#" + hash);
     }
     activeYearKey = nextYear;
-    if (sectionId !== activeSectionId || !grid.childElementCount) {
-      renderSection(sectionId);
-    } else {
-      highlightNav(sectionId, nextYear);
-    }
+    renderSection(sectionId);
     setDrawer(false);
     if (nextYear) {
       window.requestAnimationFrame(function () {
