@@ -208,6 +208,10 @@
     const title = escapeHtml(item.title || "Untitled");
     const status = escapeHtml(item.status || "Unlisted");
     const playtime = escapeHtml(item.playtime || "—");
+    const peakRank = item.peakRank ? escapeHtml(item.peakRank) : "";
+    const peakRankMarkup = peakRank
+      ? '<p class="peak-rank">Peak Rank: ' + peakRank + "</p>"
+      : "";
     return (
       '<article class="card" tabindex="0">' +
       '<div class="poster">' +
@@ -227,6 +231,7 @@
       playtime +
       "</span>" +
       "</div>" +
+      peakRankMarkup +
       "</div>" +
       "</article>"
     );

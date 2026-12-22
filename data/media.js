@@ -10,6 +10,7 @@
  *   playtime  {string}  Games: "420 hrs". Movies: "2h 16m". Anime/Series: "24 eps" or "3 seasons"
  *   poster    {string}  Optional image URL. Leave "" to use the custom styled placeholder.
  *   year      {number}  Optional original release year shown on the placeholder poster
+ *   peakRank  {string}  Games only. Optional peak rank shown under the poster, e.g. "Legend 2".
  *   watchedYear {number} Movies, Anime, and Series only. Year watched, e.g. 2026.
  *                        Used to group those sections into year sub-sections (newest first).
  *                        Omit for Plan to Watch / unscheduled items; they appear in a
@@ -25,79 +26,15 @@
  */
 
 window.MEDIA_DATA = {
-  // SAMPLE DATA — swap these for your own Games list.
   games: [
     {
-      title: "Hollow Knight",
-      status: "Completed",
-      playtime: "68 hrs",
-      poster: "",
-      year: 2017,
-      hue: 268,
-      sample: true,
-    },
-    {
-      title: "Hades",
+      title: "Dota 2",
       status: "Playing",
-      playtime: "42 hrs",
-      poster: "",
-      year: 2020,
-      hue: 18,
-      sample: true,
-    },
-    {
-      title: "Celeste",
-      status: "Completed",
-      playtime: "28 hrs",
-      poster: "",
-      year: 2018,
-      hue: 198,
-      sample: true,
-    },
-    {
-      title: "Stardew Valley",
-      status: "Playing",
-      playtime: "120 hrs",
-      poster: "",
-      year: 2016,
-      hue: 132,
-      sample: true,
-    },
-    {
-      title: "Elden Ring",
-      status: "Plan to Play",
-      playtime: "0 hrs",
-      poster: "",
-      year: 2022,
-      hue: 42,
-      sample: true,
-    },
-    {
-      title: "Disco Elysium",
-      status: "Completed",
-      playtime: "35 hrs",
-      poster: "",
-      year: 2019,
-      hue: 312,
-      sample: true,
-    },
-    {
-      title: "Outer Wilds",
-      status: "Plan to Play",
-      playtime: "0 hrs",
-      poster: "",
-      year: 2019,
-      hue: 222,
-      sample: true,
-    },
-    {
-      title: "Balatro",
-      status: "Playing",
-      playtime: "16 hrs",
-      poster: "",
-      year: 2024,
-      hue: 348,
-      sample: true,
+      playtime: "5,200+ hrs",
+      peakRank: "Legend 2",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/570/library_600x900_2x.jpg",
+      year: 2013,
+      hue: 8,
     },
   ],
 
