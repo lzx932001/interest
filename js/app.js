@@ -160,7 +160,7 @@
       .sort(function (a, b) {
         const aDate = sortDateOf(a.item);
         const bDate = sortDateOf(b.item);
-        if (aDate && bDate && aDate !== bDate) return aDate < bDate ? -1 : 1;
+        if (aDate && bDate && aDate !== bDate) return aDate < bDate ? 1 : -1;
         if (aDate && !bDate) return -1;
         if (!aDate && bDate) return 1;
         return a.index - b.index;
