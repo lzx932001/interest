@@ -273,6 +273,41 @@
     );
   }
 
+  function movieRatingOf(item, sectionLabel) {
+    if (sectionLabel !== "Movies") return null;
+    const status = String((item && item.status) || "").toLowerCase();
+    if (status !== "watched") return null;
+    const rating = item && item.rating;
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) return null;
+    return rating;
+  }
+
+  function starIconMarkup(filled) {
+    return (
+      '<svg class="star' +
+      (filled ? " is-filled" : "") +
+      '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 2.6l2.62 6.54 7.08.58-5.4 4.6 1.66 6.9L12 17.6 5.04 21.22l1.66-6.9-5.4-4.6 7.08-.58L12 2.6z"/>' +
+      "</svg>"
+    );
+  }
+
+  function ratingMarkup(item, sectionLabel) {
+    const rating = movieRatingOf(item, sectionLabel);
+    if (rating == null) return "";
+    let stars = "";
+    for (let i = 1; i <= 5; i += 1) {
+      stars += starIconMarkup(i <= rating);
+    }
+    return (
+      '<p class="card-rating" aria-label="Rated ' +
+      rating +
+      ' out of 5">' +
+      stars +
+      "</p>"
+    );
+  }
+
   function cardMarkup(item, sectionLabel) {
     const title = escapeHtml(item.title || "Untitled");
     const titleZh = item.titleZh ? escapeHtml(item.titleZh) : "";
@@ -309,6 +344,7 @@
       "</span>" +
       playtimeMarkup +
       "</div>" +
+      ratingMarkup(item, sectionLabel) +
       extraMarkup +
       "</div>" +
       "</article>"
