@@ -251,6 +251,7 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-12-31",
       hue: 198,
+      rating: 3,
     },
     {
       title: "Avengers: Doomsday",
@@ -261,6 +262,7 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-12-18",
       hue: 128,
+      rating: 3,
     },
     {
       title: "Dune: Part Three",
@@ -271,6 +273,7 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-12-18",
       hue: 36,
+      rating: 5,
     },
     {
       title: "Spider-Man: Brand New Day",
@@ -281,6 +284,7 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-07-31",
       hue: 2,
+      rating: 4,
     },
     {
       title: "The Odyssey",
@@ -291,6 +295,7 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-07-17",
       hue: 18,
+      rating: 5,
     },
     {
       title: "Backrooms",
@@ -301,6 +306,7 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-05-29",
       hue: 52,
+      rating: 3,
     },
     {
       title: "Michael",
@@ -311,6 +317,7 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-04-24",
       hue: 38,
+      rating: 5,
     },
     {
       title: "Project Hail Mary",
@@ -321,6 +328,7 @@ window.MEDIA_DATA = {
       watchedYear: 2026,
       sortDate: "2026-03-20",
       hue: 28,
+      rating: 5,
     },
     {
       title: "The Fantastic Four: First Steps",
@@ -331,6 +339,7 @@ window.MEDIA_DATA = {
       watchedYear: 2025,
       sortDate: "2025-07-24",
       hue: 204,
+      rating: 3,
     },
     {
       title: "F1",
@@ -341,6 +350,7 @@ window.MEDIA_DATA = {
       watchedYear: 2025,
       sortDate: "2025-06-26",
       hue: 48,
+      rating: 5,
     },
     {
       title: "Artificial",
