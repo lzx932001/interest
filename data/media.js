@@ -22,11 +22,16 @@
  *   sortDate  {string}  Movies only. ISO date used to sort a watched-year group newest first,
  *                        e.g. "2026-12-18". For older films watched later, use the watch month
  *                        so they land in that place in the order.
+ *   rating    {number}  Movies only. Optional whole-star score for a watched movie: integer 1–5.
+ *                        No half stars. Omit to leave the title unrated; the card then shows no stars.
  *   hue       {number}  Optional placeholder hue (0–360). Auto-picked from the title if omitted.
  *   sample    {boolean} Marks placeholder rows. Sample entries also show the banner on the page.
  *
  * Games are grouped on the page by status:
  *   Library (Recently Playing / Played), Completed, and Pending to Play.
+ *
+ * Watched movies accept an optional `rating` (integer 1–5). Leave it off until
+ * you want stars on that card. Pending to Watch movies ignore this field.
  *
  * Status suggestions:
  *   Games:  Recently Playing | Played | Completed | Pending to Play | On Hold | Dropped
