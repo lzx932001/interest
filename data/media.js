@@ -288,6 +288,16 @@ window.MEDIA_DATA = {
       hue: 18,
     },
     {
+      title: "Backrooms",
+      status: "Watched",
+      release: "May 29, 2026",
+      poster: "assets/posters/backrooms.jpg",
+      year: 2026,
+      watchedYear: 2026,
+      sortDate: "2026-05-29",
+      hue: 52,
+    },
+    {
       title: "Michael",
       status: "Watched",
       release: "Apr 24, 2026",
@@ -366,14 +376,6 @@ window.MEDIA_DATA = {
       poster: "assets/posters/you-can-see-everything.jpg",
       year: 2026,
       hue: 198,
-    },
-    {
-      title: "Backrooms",
-      status: "Pending to Watch",
-      release: "May 29, 2026",
-      poster: "assets/posters/backrooms.jpg",
-      year: 2026,
-      hue: 52,
     },
   ],
 
