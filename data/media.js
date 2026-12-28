@@ -226,6 +226,13 @@ window.MEDIA_DATA = {
       year: 2026,
       hue: 8,
     },
+    {
+      title: "Black Myth: Wukong",
+      status: "Pending to Play",
+      poster: "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/library_600x900_2x.jpg",
+      year: 2024,
+      hue: 32,
+    },
   ],
 
   movies: [
@@ -359,6 +366,14 @@ window.MEDIA_DATA = {
       poster: "assets/posters/you-can-see-everything.jpg",
       year: 2026,
       hue: 198,
+    },
+    {
+      title: "Backrooms",
+      status: "Pending to Watch",
+      release: "May 29, 2026",
+      poster: "assets/posters/backrooms.jpg",
+      year: 2026,
+      hue: 52,
     },
   ],
 
